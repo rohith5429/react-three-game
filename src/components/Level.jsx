@@ -15,7 +15,7 @@ const wallMaterial = new THREE.MeshStandardMaterial({ color: 'slategrey' })
 const BlockStart = ({ position = [0, 0, 0] }) => (
     <group position={position}>
         <mesh geometry={BoxGeometry} material={floor1Material} position={[0, -0.1, 0]} scale={[4, 0.2, 4]} receiveShadow />
-        <mesh geometry={BoxGeometry} material={obstacleMaterial} scale={[1.5, 1.5, 0.3]} castShadow receiveShadow />
+        {/* <mesh geometry={BoxGeometry} material={obstacleMaterial} scale={[1.5, 1.5, 0.3]} castShadow receiveShadow /> */}
     </group>
 )
 
