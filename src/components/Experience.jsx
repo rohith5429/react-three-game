@@ -4,16 +4,23 @@ import Level from "./Level"
 import { KeyboardControls, OrbitControls } from "@react-three/drei"
 import { Physics } from "@react-three/rapier"
 import Player from "./Player"
+import Interface from "./Interface"
+import useGame from "../store/useGame"
 
 const Experience = () => {
+
+  const blocksCount = useGame(state => state.blocksCount)
+  const blockSeed = useGame(state => state.blockSeed)
+  console.log("🚀 ~ Experience ~ blocksCount:", blocksCount)
+
   return (
     <KeyboardControls
       map={[
-        { name: 'forward', keys: [ 'ArrowUp', 'KeyW' ] },
-        { name: 'backward', keys: [ 'ArrowDown', 'KeyS' ] },
-        { name: 'leftward', keys: [ 'ArrowLeft', 'KeyA' ] },
-        { name: 'rightward', keys: [ 'ArrowUp', 'KeyD' ] },
-        { name: 'jump', keys: [ 'Space' ] },
+        { name: 'forward', keys: ['ArrowUp', 'KeyW'] },
+        { name: 'backward', keys: ['ArrowDown', 'KeyS'] },
+        { name: 'leftward', keys: ['ArrowLeft', 'KeyA'] },
+        { name: 'rightward', keys: ['ArrowUp', 'KeyD'] },
+        { name: 'jump', keys: ['Space'] },
       ]}
     >
 
@@ -28,12 +35,15 @@ const Experience = () => {
       >
         <OrbitControls makeDefault />
 
-        <Physics debug>
+        <color args={['#252731']} attach={'background'} />
+        <Physics>
           <Light />
-          <Level />
+          <Level count={blocksCount} blockSeed={blockSeed} />
           <Player />
         </Physics>
       </Canvas>
+
+      <Interface />
     </KeyboardControls>
   )
 }

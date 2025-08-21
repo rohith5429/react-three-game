@@ -100,21 +100,21 @@ const Bounds = ({ length = 1 }) => {
                     position={[2.15, 0.75, - (length * 2) + 2]}
                     geometry={BoxGeometry}
                     material={wallMaterial}
-                    scale={[0.3, 1.5, 4 * length]}
+                    scale={[0.3, 2.5, 4 * length]}
                     castShadow
                 />
                 <mesh
                     position={[-2.15, 0.75, - (length * 2) + 2]}
                     geometry={BoxGeometry}
                     material={wallMaterial}
-                    scale={[0.3, 1.5, 4 * length]}
+                    scale={[0.3, 2.5, 4 * length]}
                     receiveShadow
                 />
                 <mesh
                     position={[0, 0.75, - (length * 4) + 2]}
                     geometry={BoxGeometry}
                     material={wallMaterial}
-                    scale={[4, 1.5, 0.3]}
+                    scale={[4, 2.5, 0.3]}
                     receiveShadow
                 />
 
@@ -130,7 +130,7 @@ const Bounds = ({ length = 1 }) => {
     )
 }
 
-const Level = ({ count = 5, types = [BlockSpinner, BlockAxe, BlockLimbo] }) => {
+const Level = ({ count = 3, types = [BlockSpinner, BlockAxe, BlockLimbo], seed = 0 }) => {
 
     const blocks = useMemo(() => {
         const blocks = []
@@ -140,7 +140,7 @@ const Level = ({ count = 5, types = [BlockSpinner, BlockAxe, BlockLimbo] }) => {
             blocks.push(type)
         }
         return blocks
-    }, [count, types])
+    }, [count, types, seed])
 
     return (
         <>
